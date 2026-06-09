@@ -1,0 +1,384 @@
+/* General background */
+body {
+  margin: 0;
+  padding: 0;
+  font-family: Arial, sans-serif;
+  color: #e0e0e0;
+  text-align: center;
+  background-color: #0a1a2f;
+  overflow-y: auto;
+  /* Enable vertical scrolling */
+  height: 100vh;
+  /* Ensure the body takes the full viewport height */
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 200%;
+  height: 200%;
+  background: repeating-linear-gradient(135deg,
+      rgba(72, 138, 199, 0.1) 0px,
+      rgba(72, 138, 199, 0.1) 2px,
+      transparent 2px,
+      transparent 40px);
+  animation: moveBackground 20s linear infinite;
+  z-index: -1;
+}
+
+@keyframes moveBackground {
+  from {
+    transform: translate(0, 0);
+  }
+
+  to {
+    transform: translate(-100px, -100px);
+  }
+}
+
+/* Headings */
+h1 {
+  color: #488AC7;
+  padding: 30px;
+  font-size: 36px;
+  text-shadow: 0 0 10px #488AC7;
+}
+
+h2 {
+  color: #488AC7;
+}
+
+/* Upload area */
+.upload-area {
+  border: 2px dashed #488AC7;
+  border-radius: 10px;
+  width: 60%;
+  margin: 40px auto;
+  padding: 50px;
+  cursor: pointer;
+  background: #142b47;
+  transition: background 0.3s ease;
+  box-shadow: 0 0 15px rgba(72, 138, 199, 0.3);
+}
+
+.upload-area.dragover {
+  background: #1c3a5c;
+}
+
+.upload-area p {
+  font-size: 18px;
+}
+
+/* Arrow icon */
+.arrow-icon {
+  width: 0;
+  height: 0;
+  margin: 0 auto 20px auto;
+  border-left: 30px solid transparent;
+  border-right: 30px solid transparent;
+  border-bottom: 40px solid #488AC7;
+  position: relative;
+}
+
+.arrow-icon::after {
+  content: "";
+  position: absolute;
+  top: 40px;
+  left: -15px;
+  width: 30px;
+  height: 20px;
+  background: #488AC7;
+}
+
+/* Buttons */
+.btn {
+  border: none;
+  padding: 15px 40px;
+  font-size: 18px;
+  border-radius: 8px;
+  cursor: pointer;
+  margin-top: 20px;
+  font-weight: bold;
+  transition: transform 0.2s ease;
+}
+
+.btn:hover {
+  transform: scale(1.05);
+}
+
+.btn-browse {
+  background-color: #488AC7;
+  color: #fff;
+  box-shadow: 0 0 10px rgba(72, 138, 199, 0.6);
+}
+
+.btn-browse:hover {
+  background-color: #3a76ac;
+}
+
+.btn-start {
+  background-color: #488AC7;
+  color: #fff;
+  box-shadow: 0 0 15px rgba(72, 138, 199, 0.6);
+}
+
+.btn-start:hover {
+  background-color: #3a76ac;
+}
+
+/* Button to go back to the welcome page */
+.btn-back {
+  background-color: #488AC7;
+  /* Blue color like other buttons */
+  color: white;
+  font-size: 14px;
+  /* Smaller size */
+  padding: 8px 20px;
+  /* Smaller padding */
+  border-radius: 8px;
+  cursor: pointer;
+  margin-top: 20px;
+  position: absolute;
+  /* Position the button at the top left */
+  top: 10px;
+  /* From the top */
+  left: 20px;
+  /* From the left */
+  border: none;
+  /* Remove border */
+}
+
+.btn-back:hover {
+  background-color: #3a76ac;
+  /* Same color on hover */
+}
+
+.note {
+  color: #ccc;
+}
+
+/* Analysis page */
+.cards {
+  display: flex;
+  justify-content: space-between;
+  margin: 20px;
+}
+
+.card {
+  background: #142b47;
+  border-radius: 8px;
+  padding: 20px;
+  width: 22%;
+  text-align: center;
+}
+
+.dashboard {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-around;
+  margin: 20px;
+}
+
+.section {
+  background: #142b47;
+  border-radius: 12px;
+  padding: 25px;
+  margin: 15px;
+  flex: 1;
+  min-height: auto;
+}
+
+.alert-box {
+  border: 2px solid #ff5252;
+}
+
+
+.highlight {
+  color: #ff5252;
+  font-weight: bold;
+}
+
+ul {
+  list-style: none;
+  padding: 0;
+}
+
+ul li {
+  display: flex;
+  /* Make items align horizontally */
+  align-items: center;
+  /* Align the icon and text in the same line */
+  font-size: 18px;
+  /* Adjust the font size */
+}
+
+ul li::before {
+  content: "✔️ ";
+  /* The check mark symbol */
+  color: #4caf50;
+  /* Green color for checkmark */
+  font-weight: bold;
+  margin-right: 10px;
+  /* Add space between the checkmark and the text */
+}
+
+
+.lime-card {
+
+  background: #1d3557;
+
+  padding: 15px;
+
+  margin-bottom: 15px;
+
+  border-radius: 12px;
+
+  text-align: center;
+
+  min-height: 170px;
+}
+
+.lime-card h4 {
+  color: white;
+  margin-bottom: 15px;
+  word-break: break-word;
+}
+
+.lime-value {
+  margin-top: 10px;
+  color: white;
+  font-weight: bold;
+}
+
+.lime-section {
+  width: 95%;
+  margin: 25px auto;
+  background: #142b47;
+  border-radius: 12px;
+  padding: 25px;
+}
+
+#lime-container {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 20px;
+}
+
+#recommendations {
+  margin-top: 20px;
+}
+
+#recommendations li {
+  margin: 10px 0;
+}
+
+.btn-history {
+
+  background: #4caf50;
+  color: white;
+
+  border: none;
+
+  padding: 12px 25px;
+
+  border-radius: 8px;
+
+  cursor: pointer;
+
+  font-size: 16px;
+
+  transition: 0.3s;
+}
+
+.btn-history:hover {
+
+  background: #45a049;
+
+  transform: scale(1.05);
+}
+
+.shap-card {
+
+  background: #1d3557;
+
+  padding: 15px;
+
+  margin-bottom: 15px;
+
+  border-radius: 12px;
+
+  text-align: center;
+
+  min-height: 170px;
+}
+
+.shap-card h3 {
+
+  color: #ffffff;
+
+  margin-bottom: 10px;
+}
+
+.shap-card p {
+
+  color: #dbe9ff;
+
+  margin: 6px 0;
+}
+
+.xai-subtitle {
+
+  color: #5fa8ff;
+
+  text-align: center;
+
+  margin-bottom: 20px;
+
+  font-size: 26px;
+
+  font-weight: bold;
+}
+
+.influence-high {
+
+  color: #ff5252;
+
+  font-weight: bold;
+}
+
+.influence-medium {
+
+  color: #ff9800;
+
+  font-weight: bold;
+}
+
+.influence-low {
+
+  color: #4caf50;
+
+  font-weight: bold;
+}
+
+.importance-high {
+
+  color: #ff5252;
+
+  font-weight: bold;
+}
+
+.importance-medium {
+
+  color: #ff9800;
+
+  font-weight: bold;
+}
+
+.importance-low {
+
+  color: #4caf50;
+
+  font-weight: bold;
+}

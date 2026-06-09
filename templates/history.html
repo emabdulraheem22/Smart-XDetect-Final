@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Detection History</title>
+
+    <style>
+        body {
+            background: #071d3a;
+            color: white;
+            font-family: Arial;
+            padding: 30px;
+        }
+
+        h1 {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .stats-container {
+            display: flex;
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .stat-card {
+            flex: 1;
+            background: #0d3c73;
+            padding: 20px;
+            border-radius: 10px;
+            text-align: center;
+        }
+
+        .stat-title {
+            font-size: 18px;
+            margin-bottom: 10px;
+        }
+
+        .stat-value {
+            font-size: 28px;
+            font-weight: bold;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        th {
+            background: #0d3c73;
+            padding: 15px;
+        }
+
+        td {
+            padding: 12px;
+            text-align: center;
+            border-bottom: 1px solid #234;
+        }
+
+        tr:hover {
+            background: #102d52;
+        }
+
+        .malicious {
+            color: #ff5252;
+            font-weight: bold;
+        }
+
+        .benign {
+            color: #4caf50;
+            font-weight: bold;
+        }
+    </style>
+
+</head>
+
+<body>
+
+    <div style="margin-bottom:30px;">
+
+        <a href="/">
+
+            <button style="
+                background:#4a8ac7;
+                color:white;
+                border:none;
+                padding:12px 25px;
+                border-radius:8px;
+                cursor:pointer;
+                font-size:16px;
+            ">
+                ← Back to Detection
+            </button>
+
+        </a>
+
+    </div>
+
+    <h1>Detection History</h1>
+
+    <div style="text-align:center; margin-bottom:20px;">
+
+        <a href="/export_logs">
+
+            <button style="
+                background:#4caf50;
+                color:white;
+                border:none;
+                padding:12px 25px;
+                border-radius:8px;
+                cursor:pointer;
+                font-size:16px;
+            ">
+                Export CSV
+            </button>
+
+        </a>
+
+        <a href="/clear_logs" onclick="return confirm('Are you sure you want to delete all logs?')">
+
+            <button style="
+                background:#ff5252;
+                    color:white;
+                    border:none;
+                    padding:12px 25px;
+                    border-radius:8px;
+                    cursor:pointer;
+                    font-size:16px;
+                    margin-left:10px;
+            ">
+                Clear History
+            </button>
+
+        </a>
+
+    </div>
+
+    <div class="stats-container">
+
+        <div class="stat-card">
+            <div class="stat-title">Total Logs</div>
+            <div class="stat-value">{{ total_logs }}</div>
+        </div>
+
+        <div class="stat-card">
+            <div class="stat-title">Malicious</div>
+            <div class="stat-value">{{ malicious_count }}</div>
+        </div>
+
+        <div class="stat-card">
+            <div class="stat-title">Benign</div>
+            <div class="stat-value">{{ benign_count }}</div>
+        </div>
+
+    </div>
+
+    <div style="text-align:center; margin-bottom:20px;">
+
+        <label style="
+            margin-right:10px;
+            color:#4a8ac7;
+            font-weight:bold;
+        ">
+            Filter:
+        </label>
+
+        <select id="statusFilter" onchange="applyFilters()" style="
+        background:#0d3c73;
+        color:white;
+        border:1px solid #4a8ac7;
+        padding:10px 15px;
+        border-radius:8px;
+        font-size:16px;
+        cursor:pointer;
+        outline:none;
+    ">
+
+            <option value="all" {% if current_status=="all" %}selected{% endif %}>
+                All
+            </option>
+
+            <option value="Malicious" {% if current_status=="Malicious" %}selected{% endif %}>
+                Malicious
+            </option>
+
+            <option value="Benign" {% if current_status=="Benign" %}selected{% endif %}>
+                Benign
+            </option>
+
+        </select>
+
+        <input type="text" id="searchBox" value="{{ current_search }}"
+            onkeydown="if(event.key==='Enter') applyFilters()" placeholder="Search attack type or date..." style="
+        margin-left:15px;
+        background:#0d3c73;
+        color:white;
+        border:1px solid #4a8ac7;
+        padding:10px 15px;
+        border-radius:8px;
+        font-size:16px;
+        width:260px;
+">
+
+    </div>
+
+    <table>
+
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Time</th>
+                <th>Status</th>
+                <th>Attack Type</th>
+                <th>Threat Level</th>
+            </tr>
+        </thead>
+
+        <tbody>
+
+            {% for log in logs %}
+
+            <tr>
+
+                <td>{{ log[0] }}</td>
+                <td>{{ log[1] }}</td>
+
+                <td>
+                    {% if log[2] == 'Malicious' %}
+                    <span class="malicious">{{ log[2] }}</span>
+                    {% else %}
+                    <span class="benign">{{ log[2] }}</span>
+                    {% endif %}
+                </td>
+
+                <td>{{ log[3] }}</td>
+
+                <td>{{ log[4] }}</td>
+
+            </tr>
+
+            {% endfor %}
+
+        </tbody>
+
+    </table>
+
+    <div style="
+    text-align:center;
+    margin-top:30px;
+">
+
+        {% if page > 1 %}
+
+        <a href="/logs?page={{ page-1 }}&status={{ current_status }}&search={{ current_search }}">
+
+            <button style="
+        background:#4a8ac7;
+        color:white;
+        border:none;
+        padding:10px 20px;
+        border-radius:8px;
+        cursor:pointer;
+    ">
+                Previous
+            </button>
+
+        </a>
+
+        {% endif %}
+
+        <span style="
+        margin:0 20px;
+        font-size:18px;
+        font-weight:bold;
+    ">
+            Page {{ page }} of {{ total_pages }}
+        </span>
+
+        {% if page < total_pages %} <a
+            href="/logs?page={{ page+1 }}&status={{ current_status }}&search={{ current_search }}">
+
+            <button style="
+        background:#4a8ac7;
+        color:white;
+        border:none;
+        padding:10px 20px;
+        border-radius:8px;
+        cursor:pointer;
+    ">
+                Next
+            </button>
+
+            </a>
+
+            {% endif %}
+
+    </div>
+    <script>
+
+        
+        function applyFilters() {
+
+            const status =
+                document.getElementById(
+                    "statusFilter"
+                ).value;
+
+            const search =
+                document.getElementById(
+                    "searchBox"
+                ).value;
+
+            window.location.href =
+                `/logs?page=1&status=${encodeURIComponent(status)}&search=${encodeURIComponent(search)}`;
+
+        }
+
+    </script>
+</body>
+
+</html>

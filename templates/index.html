@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <title>Smart - XDetect</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+  <!-- Welcome Page -->
+  <section id="welcome-page">
+    <h1>Smart - XDetect</h1>
+    <div class="upload-area" id="upload-area">
+      <div class="arrow-icon"></div>
+      <p>Drag & Drop CSV files here</p>
+      <p>or</p>
+      <input type="file" id="fileInput" accept=".csv" style="display:none;">
+      <button class="btn btn-browse" onclick="document.getElementById('fileInput').click()">Browse</button>
+    </div>
+    <button class="btn btn-start" onclick="startDetection()">Start Detection</button>
+    <p class="note">After uploading a suspicious CSV file, you will see traffic analysis, detection results, and
+      security recommendations.</p>
+  </section>
+
+  <!-- Analysis Page (hidden initially) -->
+  <section id="analysis-page" style="display:none;">
+    <!-- Back Button for returning to the welcome page -->
+    <button class="btn btn-back" onclick="backToWelcome()">Back to Home</button>
+    <h1>Smart XDetect – Explainable IoT Network Traffic Analysis System</h1>
+    <div class="cards">
+      <div class="card">
+        <h2>Total Traffic Logs</h2>
+        <p id="logs">0</p>
+      </div>
+      <div class="card">
+        <h2>Attacks Detected</h2>
+        <p id="attacks">0</p>
+      </div>
+      <div class="card">
+        <h2>Last Detection</h2>
+        <p id="last-detection">--</p>
+      </div>
+      <div style="text-align:center; margin-bottom:25px;">
+
+        <a href="/logs">
+
+          <button class="btn btn-history">
+            View Detection History
+          </button>
+
+        </a>
+
+      </div>
+    </div>
+    <div class="dashboard">
+
+      <!-- Analysis Result -->
+      <div class="section alert-box">
+        <h2>Analysis Result</h2>
+        <p>Status: <span id="status" class="highlight">--</span></p>
+        <p>Attack Type: <span id="attack-type">--</span></p>
+        <p>Threat Level: <span id="threat-level">--</span></p>
+        <p>Detection Time:<span id="detection-time">--</span></p>
+      </div>
+
+      <!-- Security Recommendations -->
+      <div class="section recommendations-section">
+        <h2>Security Recommendations</h2>
+
+        <ul id="recommendations">
+          <li>Block IP</li>
+          <li>Update Firewall</li>
+          <li>Notify Admin</li>
+        </ul>
+      </div>
+
+      <!-- SHAP -->
+      <div class="section">
+        <h3 class="xai-subtitle">
+          SHAP Explanation
+        </h3>
+        <div id="shap-container"></div>
+
+      </div>
+
+      <!-- LIME -->
+      <div class="section lime-section">
+        <h3 class="xai-subtitle">
+          LIME Explanation
+        </h3>
+        <div id="lime-container"></div>
+      </div>
+
+    </div>
+
+  </section>
+
+</body>
+
+<script src="{{ url_for('static', filename='script.js') }}"></script>
+
+</html>
